@@ -7,11 +7,11 @@ Writes one excuse line to $MAKEFUN_OUTPUT_DIR/entry.txt (falling back to
 import os
 import sys
 
-# Beat one: the cookie saw the other eleven go. Beat two: the witness
-# gets eaten before it can tell Grandma.
+# Beat one: good intentions hold until 11:59. Beat two: Santa gets
+# one everywhere, while Grandma's batch is a one-house deal.
 LINE = (
-    "The last Christmas cookie saw me eat the other eleven, "
-    "so I ate the witness before it told Grandma."
+    "I saved the last cookie for Santa until 11:59, then remembered "
+    "he gets one at every house; I only get Grandma's."
 )
 
 MAX_CHARS = 120
