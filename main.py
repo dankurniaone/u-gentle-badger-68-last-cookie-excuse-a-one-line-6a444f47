@@ -1,25 +1,30 @@
 import os
-from pathlib import Path
 
 LINE = (
-    "You taped 'DO NOT TOUCH' to the jar in all caps, "
-    "so I obeyed the font and ate it in lowercase."
+    "I ate the last cookie because your name was on it in blue frosting, "
+    "and I had to stop anyone using it to forge your signature."
 )
 
 
 def write_entry():
-    """Write the excuse; the warning was loud, the eating was not."""
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    return LINE
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(os.path.join(env_dir, "entry.txt"))
+    targets.append("/output/entry.txt")
+    targets.append(os.path.join(".", "output", "entry.txt"))
 
-
-def main():
-    line = write_entry()
-    print(line)
-    print(len(line))
+    for path in targets:
+        try:
+            folder = os.path.dirname(path)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(LINE + "\n")
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
+    print(LINE)
